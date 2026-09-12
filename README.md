@@ -1,1 +1,3 @@
 # COMP590 A2 - Space Cat and Tardis
+
+For this assignment, I decided to create an animation featuring a cat in a UFO and the tardis traveling through space. I knew I wanted to make something space/sci-fi themed, so I drew insipration from The Cat from Outer Space, a movie I watched recently, and one of my favorite shows, Doctor Who! The animation shows these two interplanetary travelers swapping planets in a continuous loop, while making sure they never land on the same planet at the same time. To make the movement more visually interesting, I also added antennas to the UFO that continuously sway back and forth. The antennas are part of the UFO, but their movement is programmed independently from the UFO's flight path.
