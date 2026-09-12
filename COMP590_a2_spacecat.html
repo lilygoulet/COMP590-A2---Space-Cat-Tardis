@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<!--
+Created using JS Bin
+http://jsbin.com
+
+Copyright (c) 2026 by anonymous (http://jsbin.com/neyurimamu/1/edit)
+
+Released under the MIT license: http://jsbin.mit-license.org
+-->
+<meta name="robots" content="noindex">
+<html>
+<head>
+  <meta name="description" content="Super Epic Space Cat and Tardis">
+</head>
+<body>
+  <canvas id="myCanvas" width="400" height="300" style="border:1px solid #000000;"></canvas>
+  <script>
+    "use strict"
+    
+    window.onload = function() {
+
+      var canvas = document.getElementById("myCanvas");
+      var context = canvas.getContext("2d");
+
+      // TARDIS position
+      var tardis = {
+        x: 60,
+        y: 215
+      };
+
+      // UFO position
+      var ufo = {
+        x: 340,
+        y: 225
+      };
+
+      // Animation variables
+      var phase = 0;
+      var progress = 0;
+      var antennaAngle = 0;
+
+      // Start the animation
+      requestAnimationFrame(mainLoop);
+
+      // Game loop
+      function mainLoop() {
+        update();
+        draw();
+
+        requestAnimationFrame(mainLoop);
+      }
+
+      function update() {
+
+        // Move the antennas continuously
+        antennaAngle = antennaAngle + 0.08;
+
+        // Phase 0: Launch from planets
+        if (phase == 0) {
+          tardis.y = tardis.y - 1;
+          ufo.y = ufo.y - 1;
+          
+          if (tardis.y <= 160) {
+            phase = 1;
+          }
+        }
+
+        // Phase 1: Fly toward the opposite planet
+        else if (phase == 1) {
+          progress = progress + 0.005;
+          tardis.x = 60 + (340 - 60) * progress;
+          tardis.y = 160 - 70 * Math.sin(progress * Math.PI);
+          ufo.x = 340 - (340 - 60) * progress;
+          ufo.y = 170 + 40 * Math.sin(progress * Math.PI);
+
+          if (progress >= 1) {
+            progress = 0;
+            phase = 2;
+          }
+        }
+
+        // Phase 2: Land on the opposite planets
+        else if (phase == 2) {
+          tardis.y = tardis.y + 1;
+          ufo.y = ufo.y + 1;
+
+          if (tardis.y >= 215) {
+            tardis.y = 215;
+            ufo.y = 225;
+            phase = 3;
+          }
+        }
+
+        // Phase 3: Wait on the opposite planets
+        else if (phase == 3) {
+          progress = progress + 0.005;
+          
+          if (progress >= 1) {
+            progress = 0;
+            phase = 4;
+          }
+        }
+
+        // Phase 4: Launch from the opposite planets
+        else if (phase == 4) {
+          tardis.y = tardis.y - 1;
+          ufo.y = ufo.y - 1;
+
+          if (tardis.y <= 160) {
+            phase = 5;
+          }
+        }
+
+        // Phase 5: Fly back to the original planets
+        else if (phase == 5) {
+          progress = progress + 0.005;
+          tardis.x = 340 - (340 - 60) * progress;
+          tardis.y = 160 + 40 * Math.sin(progress * Math.PI);
+          ufo.x = 60 + (340 - 60) * progress;
+          ufo.y = 170 - 70 * Math.sin(progress * Math.PI);
+
+          if (progress >= 1) {
+            progress = 0;
+            phase = 6;
+          }
+        }
+
+        // Phase 6: Land back on the original planets
+        else if (phase == 6) {
+          tardis.y = tardis.y + 1;
+          ufo.y = ufo.y + 1;
+          
+          if (tardis.y >= 215) {
+            tardis.x = 60;
+            tardis.y = 215;
+            ufo.x = 340;
+            ufo.y = 225;
+            phase = 7;
+          }
+        }
+
+        // Phase 7: Wait before starting again
+        else if (phase == 7) {
+          progress = progress + 0.005;
+
+          if (progress >= 1) {
+            progress = 0;
+            phase = 0;
+          }
+        }
+      }
+
+
+      function draw() {
+        // Clear canvas
+        context.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Space background
+        context.fillStyle = "black";
+        context.fillRect(0, 0, 400, 300);
+
+        // Stars
+        context.fillStyle = "white";
+
+        context.beginPath();
+        context.arc(40, 60, 2, 0, 2 * Math.PI);
+        context.fill();
+
+        context.beginPath();
+        context.arc(170, 150, 2, 0, 2 * Math.PI);
+        context.fill();
+
+        context.beginPath();
+        context.arc(150, 30, 2, 0, 2 * Math.PI);
+        context.fill();
+
+        context.beginPath();
+        context.arc(280, 50, 2, 0, 2 * Math.PI);
+        context.fill();
+
+        context.beginPath();
+        context.arc(350, 100, 2, 0, 2 * Math.PI);
+        context.fill();
+
+        context.beginPath();
+        context.arc(50, 220, 2, 0, 2 * Math.PI);
+        context.fill();
+
+        context.beginPath();
+        context.arc(330, 240, 2, 0, 2 * Math.PI);
+        context.fill();
+
+        context.beginPath();
+        context.arc(120, 260, 2, 0, 2 * Math.PI);
+        context.fill();
+
+        // Left planet
+        context.beginPath();
+        context.arc(60, 270, 55, 0, 2 * Math.PI);
+        context.fillStyle = "green";
+        context.fill();
+
+        // Left planet craters
+        context.beginPath();
+        context.arc(40, 250, 8, 0, 2 * Math.PI);
+        context.fillStyle = "darkgreen";
+        context.fill();
+
+        context.beginPath();
+        context.arc(75, 285, 6, 0, 2 * Math.PI);
+        context.fill();
+
+        // Right planet
+        context.beginPath();
+        context.ellipse(340, 270, 80, 18, 0, 0, 2 * Math.PI);
+        context.strokeStyle = "darkorange";
+        context.lineWidth = 4;
+        context.stroke();
+        
+        context.beginPath();
+        context.arc(340, 270, 55, 0, 2 * Math.PI);
+        context.fillStyle = "darkorange";
+        context.fill();
+       
+        // Tardis
+        context.save();
+        context.translate(tardis.x - 60, tardis.y - 215);
+
+        // Main body
+        context.fillStyle = "blue";
+        context.fillRect(48, 215, 25, 45);
+
+        // Top sign
+        context.fillStyle = "darkblue";
+        context.fillRect(48, 212, 25, 7);
+
+        // Windows
+        context.fillStyle = "lightyellow";
+        context.fillRect(51, 223, 7, 7);
+        context.fillRect(63, 223, 7, 7);
+
+        context.fillRect(51, 234, 7, 7);
+        context.fillRect(63, 234, 7, 7);
+
+        // Tardis light
+        context.fillStyle = "lightyellow";
+        context.fillRect(58, 208, 7, 4);
+        context.restore();
+
+        // UFO
+        context.save();
+        context.translate(ufo.x - 340, ufo.y - 225);
+
+        // UFO body
+        context.beginPath();
+        context.ellipse(340, 225, 45, 15, 0, 0, 2 * Math.PI);
+        context.fillStyle = "red";
+        context.fill();
+
+        // UFO dome
+        context.beginPath();
+        context.arc(340, 222, 23, Math.PI, 2 * Math.PI);
+        context.fillStyle = "lightblue";
+        context.fill();
+
+        // UFO lights
+        context.fillStyle = "lightgreen";
+
+        context.beginPath();
+        context.arc(315, 225, 3, 0, 2 * Math.PI);
+        context.fill();
+
+        context.beginPath();
+        context.arc(340, 230, 3, 0, 2 * Math.PI);
+        context.fill();
+
+        context.beginPath();
+        context.arc(365, 225, 3, 0, 2 * Math.PI);
+        context.fill();
+
+        // UFO antennas
+        var antennaMovement = Math.sin(antennaAngle) * 8;
+        context.strokeStyle = "white";
+        context.lineWidth = 3;
+
+        // Left antenna
+        context.beginPath();
+        context.moveTo(312, 215);
+        context.lineTo(310 + antennaMovement, 190);
+        context.stroke();
+
+        // Left antenna tip
+        context.beginPath();
+        context.arc(310 + antennaMovement, 190, 3, 0, 2 * Math.PI);
+        context.fillStyle = "yellow";
+        context.fill();
+
+        // Right antenna
+        context.beginPath();
+        context.moveTo(368, 215);
+        context.lineTo(370 - antennaMovement, 190);
+        context.stroke();
+
+        // Right antenna tip
+        context.beginPath();
+        context.arc(370 - antennaMovement, 190, 3, 0, 2 * Math.PI);
+        context.fill();
+
+        // Bumpus the Space Cat
+        
+        // Cat head
+        context.beginPath();
+        context.arc(340, 208, 12, 0, 2 * Math.PI);
+        context.fillStyle = "orange";
+        context.fill();
+
+        // Cat ears
+        context.beginPath();
+        context.moveTo(330, 201);
+        context.lineTo(333, 190);
+        context.lineTo(337, 200);
+        context.fill();
+
+        context.beginPath();
+        context.moveTo(343, 200);
+        context.lineTo(347, 190);
+        context.lineTo(350, 201);
+        context.fill();
+
+        // Cat eyes
+        context.fillStyle = "black";
+        context.beginPath();
+        context.arc(336, 207, 2, 0, 2 * Math.PI);
+        context.fill();
+
+        context.beginPath();
+        context.arc(344, 207, 2, 0, 2 * Math.PI);
+        context.fill();
+
+        // Cat nose
+        context.beginPath();
+        context.arc(340, 212, 1, 0, 2 * Math.PI);
+        context.fill();
+
+        context.restore();
+      }
+    }
+
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"480c9d8468c44ad3bed3c74fbcc6d6f3","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
